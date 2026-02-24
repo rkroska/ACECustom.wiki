@@ -16,525 +16,448 @@ All properties are modified live — no restart required.
 
 ---
 
-## Boolean Properties (`/modifybool`)
-
 <details>
-<summary>🎮 Gameplay</summary>
+<summary>📈 XP &amp; Luminance</summary>
 
-| Property | Default | Description |
-|----------|---------|-------------|
-| `account_login_boots_in_use` | `true` | If FALSE, oldest connection is NOT booted when a new one connects |
-| `allow_combat_mode_crafting` | `false` | Allow crafting from any stance (forces NonCombat first) |
-| `allow_door_hold` | `true` | Standing on a closing door keeps it open until free |
-| `allow_fast_chug` | `true` | Consume food/drink faster by breaking animation |
-| `allow_jump_loot` | `true` | Loot while jumping, bypassing the crouch animation |
-| `allow_negative_dispel_resist` | `true` | Negative dispels (#-#) can be resisted |
-| `allow_negative_rating_curve` | `true` | Negative DRR from void dots uses the retail curve (can approach infinity at -100 rating) |
-| `allow_pkl_bump` | `true` | `/pkl` checks for entry collisions and bumps the player (enables door skipping) |
-| `allow_summoning_killtask_multicredit` | `true` | Summoners can get multiple killtask credits from one monster |
-| `assess_creature_mod` | `false` | Non-retail: re-enable old assess creature formula when skill is untrained |
-| `attribute_augmentation_safety_cap` | `true` | Block attribute augmentations if innate attribute is ≥ 96 |
-| `chess_enabled` | `true` | Enable/disable chess |
-| `client_movement_formula` | `false` | Use DoMotion/StopMotion movement instead of apply_raw_movement |
-| `container_opener_name` | `false` | Show real player name instead of "someone else" on occupied containers |
-| `corpse_decay_tick_logging` | `false` | Log player corpse decay ticks |
-| `corpse_destroy_pyreals` | `true` | If FALSE, pyreals are NOT destroyed on death |
-| `craft_exact_msg` | `false` | Show exact % chance in crafting dialog |
-| `creature_name_check` | `true` | Block player names that match creature names |
-| `creatures_drop_createlist_wield` | `false` | If FALSE, wielded CreateList items don't drop |
-| `enl_removes_society` | `true` | Enlightenment removes society flags |
-| `equipmentsetid_enabled` | `true` | Allow EquipmentSetIDs on loot armor |
-| `equipmentsetid_name_decoration` | `false` | Append EquipmentSet name to loot armor name |
-| `fastbuff` | `true` | Enable the fast-buff trick from retail |
-| `fix_chest_missing_inventory_window` | `false` | Fix client bug: chest opens but inventory window doesn't show under high latency |
-| `gateway_ties_summonable` | `true` | Allow summoning ties from gateways |
-| `iou_trades` | `false` | Non-retail: allow IOUs to be traded for missing items if later restored |
-| `item_dispel` | `false` | Allow players to dispel items (retail: creatures only) |
-| `legacy_loot_system` | `false` | Use the previous loot generation system |
-| `lifestone_broadcast_death` | `true` | Broadcast deaths to players near the destination lifestone |
-| `loot_quality_mod` | `true` | If FALSE, Death Treasure quality modifier doesn't affect loot |
-| `myquest_throttle_enabled` | `true` | Throttle the `/myquests` command |
-| `npc_hairstyle_fullrange` | `false` | Generated creatures can use all 51 hairstyles (retail used 0–8) |
-| `offline_xp_passup_limit` | `true` | If FALSE, unlimited XP passes up to offline allegiance characters |
-| `olthoi_play_disabled` | `false` | If TRUE, no Olthoi characters |
-| `override_encounter_spawn_rates` | `false` | Override regional spawns with `encounter_delay`/`encounter_regen_interval` |
-| `permit_corpse_all` | `false` | `/permit` grants access to ALL corpses (retail: only 1 locked corpse) |
-| `persist_movement` | `false` | Persist autonomous turns/sidesteps through server actions |
-| `pet_stow_replace` | `false` | Stowing a different pet device also unstows the current one |
-| `player_config_command` | `false` | Allow `/config` command for players |
-| `player_receive_immediate_save` | `false` | Save player immediately when receiving items from an NPC |
-| `quest_info_enabled` | `false` | Enable `/myquests` |
-| `rares_real_time` | `true` | Second-chance rare roll based on time since last rare |
-| `rares_real_time_v2` | `false` | Rare chances increase the longer since a player found one |
-| `reportbug_enabled` | `false` | Enable `/reportbug` |
-| `require_spell_comps` | `true` | If FALSE, spell components not required |
-| `runrate_add_hooks` | `false` | Add missing retail runrate hooks (exhaustion, raise skill/attr) |
-| `safe_spell_comps` | `false` | If TRUE, components never consumed |
-| `salvage_handle_overages` | `false` | Lose structure overages when combining salvage bags (retail) |
-| `show_ammo_buff` | `false` | Show enchantments on equipped ammo during appraisal |
-| `show_aura_buff` | `false` | Show aura enchantments on wielded items during appraisal |
-| `show_dat_warning` | `false` | Alert and boot players whose client tries to download DATs |
-| `show_dot_messages` | `false` | Show combat messages for DoT damage ticks |
-| `show_first_login_gift` | `false` | Show first-login bonus item message |
-| `show_mana_conv_bonus_0` | `true` | If FALSE, hide zero mana conversion bonus |
-| `smite_uses_takedamage` | `false` | Apply `/smite` via TakeDamage |
-| `spellcast_recoil_queue` | `false` | Queue next spell during recoil animation |
-| `spell_projectile_ethereal` | `false` | Broadcast spell projectiles as ethereal; send stop velocity on collision |
-| `suicide_instant_death` | `false` | `/die` kills instantly |
-| `taboo_table` | `true` | Restrict player names using the taboo table |
-| `tailoring_intermediate_uieffects` | `false` | Tailoring icons keep magic/elemental highlight of original item |
-| `trajectory_alt_solver` | `false` | Use alternate trajectory solver for missiles/spells |
-| `universal_masteries` | `true` | TRUE = end-of-retail +5 DR for any weapon. FALSE = heritage-based 2-weapon masteries |
-| `use_cloak_proc_custom_scale` | `false` | Use server operator custom cloak proc values |
-| `use_generator_rotation_offset` | `true` | Apply generator rotation when offsetting spawn positions |
-| `use_turbine_chat` | `true` | Enable global chat channels |
-| `use_wield_requirements` | `true` | If FALSE, wield requirements bypassed (dev) |
-| `vendor_shop_uses_generator` | `false` | Vendors use generator system for artificial scarcity |
-| `version_info_enabled` | `false` | Enable `/aceversion` |
-| `world_closed` | `false` | Start world closed to players |
-
-</details>
-
-<details>
-<summary>💬 Chat &amp; Global Channels</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `chat_disable_general` | `false` | Disable General channel |
-| `chat_disable_lfg` | `false` | Disable LFG channel |
-| `chat_disable_olthoi` | `false` | Disable Olthoi channel |
-| `chat_disable_roleplay` | `false` | Disable Roleplay channel |
-| `chat_disable_trade` | `false` | Disable Trade channel |
-| `chat_echo_only` | `false` | Global chat returns to sender only |
-| `chat_echo_reject` | `false` | Global chat returned to sender on reject |
-| `chat_inform_reject` | `true` | Inform sender of rejection reason |
-| `chat_log_abuse` | `false` | Log abuse chat |
-| `chat_log_admin` | `false` | Log admin chat |
-| `chat_log_advocate` | `false` | Log advocate chat |
-| `chat_log_allegiance` | `false` | Log allegiance chat |
-| `chat_log_audit` | `true` | Log audit chat |
-| `chat_log_debug` | `false` | Log debug chat |
-| `chat_log_fellow` | `false` | Log fellowship chat |
-| `chat_log_general` | `false` | Log general chat |
-| `chat_log_global` | `false` | Log global broadcasts |
-| `chat_log_help` | `false` | Log help chat |
-| `chat_log_lfg` | `false` | Log LFG chat |
-| `chat_log_olthoi` | `false` | Log Olthoi chat |
-| `chat_log_qa` | `false` | Log QA chat |
-| `chat_log_roleplay` | `false` | Log roleplay chat |
-| `chat_log_sentinel` | `false` | Log sentinel chat |
-| `chat_log_society` | `false` | Log society chat |
-| `chat_log_trade` | `false` | Log trade chat |
-| `chat_log_townchans` | `false` | Log advocate town channels |
-| `chat_requires_account_15days` | `false` | Require account ≥ 15 days old for global chat |
-
-</details>
-
-<details>
-<summary>🏠 Housing</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `house_15day_account` | `true` | If disabled, accounts < 15 days old can buy houses |
-| `house_30day_cooldown` | `true` | If disabled, no 30-day wait between purchases |
-| `house_hook_limit` | `true` | If disabled, hook limits ignored |
-| `house_hookgroup_limit` | `true` | If disabled, hook group limits ignored |
-| `house_per_char` | `false` | 1 house per character instead of per account |
-| `house_purchase_requirements` | `true` | If disabled, purchase requirements not checked |
-| `house_rent_enabled` | `true` | If FALSE, rent not required |
-
-</details>
-
-<details>
-<summary>⚔️ PK / Darktide / PKLite</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `pk_server` | `false` | TRUE = Darktide (full PK) server |
-| `pk_server_safe_training_academy` | `false` | Disable PK in training academy |
-| `pkl_server` | `false` | TRUE = PKLite (pink) server |
-
-</details>
-
-<details>
-<summary>🛡️ Defense Scaling</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `defense_scaling_melee_enabled` | `false` | Dynamic scaling for melee defense at high skill levels |
-| `defense_scaling_missile_enabled` | `false` | Dynamic scaling for missile defense |
-| `defense_scaling_magic_enabled` | `false` | Dynamic scaling for magic defense |
-
-</details>
-
-<details>
-<summary>⚙️ Performance &amp; Monitoring</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `action_queue_tracking_enabled` | `false` | Runtime performance tracking for ActionQueue |
-
-</details>
-
-<details>
-<summary>🔔 Discord Integration</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `discord_mirror_enabled` | `true` | Mirror in-game chat (General/Trade/LFG/Society) to Discord |
-
-</details>
-
-<details>
-<summary>👁️ Misc / Aetheria / Advocate</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `aetheria_heal_color` | `false` | Aetheria HoT messages green instead of red |
-| `advocate_fane_auto_bestow` | `false` | Advocate Fane auto-bestows new advocates |
-| `siphon_lens_enabled` | `false` | Enable Siphon Lens drops from creature deaths |
-
-</details>
-
----
-
-## Long / Integer Properties (`/modifylong`)
-
-<details>
-<summary>👤 Character &amp; Account</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `char_delete_time` | `3600` | Seconds a deleted character can be restored |
-| `default_subscription_level` | `1` | 1 = standard. 4 = grants Asheron's Benediction |
-| `max_chars_per_account` | `11` | Retail: 11. Client supports up to 20 |
-| `player_save_interval` | `300` | Seconds between auto-saves |
-| `teleport_visibility_fix` | `0` | Fix invisible players/mobs: 0=off 1=players 2=creatures 3=all |
-
-</details>
-
-<details>
-<summary>💬 Chat Restrictions</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `chat_requires_account_time_seconds` | `0` | Min account age (seconds) for global chat |
-| `chat_requires_player_age` | `0` | Min play time (seconds) for global chat |
-| `chat_requires_player_level` | `0` | Min level for global chat |
-
-</details>
-
-<details>
-<summary>⚔️ Combat</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `pk_timer` | `20` | Seconds after PK battle where teleport etc. is blocked |
-| `max_nether_dot_damage_rating` | `50` | Maximum Void DoT damage rating |
-| `summoning_killtask_multicredit_cap` | `2` | Max killtask credits from 1 kill |
-
-</details>
-
-<details>
-<summary>💀 Corpse &amp; Death</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `corpse_spam_limit` | `15` | Max corpses one player can have on a landblock |
-| `empty_corpse_decay_seconds` | `3` | Seconds for an empty/looted corpse to decay |
-
-</details>
-
-<details>
-<summary>🗡️ Enlightenment</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `enl_50_base_lum_cost` | `100,000,000` | Base luminance cost per ENL after level 50 (× target ENL level) |
-| `enl_150_base_lum_cost` | `1,000,000,000` | Base luminance cost per ENL after level 150 |
-| `enl_300_base_lum_cost` | `2,000,000,000` | Base luminance cost per ENL after level 300 |
-
-</details>
-
-<details>
-<summary>🤝 Fellowship</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `fellowship_even_share_level` | `50` | Level at which fellowship XP sharing is unrestricted |
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `xp_modifier` | double | `1.0` | Multiplier for all XP received |
+| `quest_xp_modifier` | double | `1.0` | Additional quest XP multiplier (stacks with `xp_modifier`) |
+| `luminance_modifier` | double | `1.0` | Multiplier for all luminance received |
+| `quest_lum_modifier` | double | `1.0` | Additional quest luminance multiplier (stacks with `luminance_modifier`) |
+| `lum_passup_mult` | double | `0.5` | Luminance passed up the allegiance chain |
+| `offline_xp_passup_limit` | bool | `true` | If FALSE, unlimited XP passes up to offline allegiance characters |
+| `xp_batch_window_seconds` | double | `5.0` | Collect XP for N seconds before sending as a batch |
 
 </details>
 
 <details>
 <summary>🌟 Rares</summary>
 
-| Property | Default | Description |
-|----------|---------|-------------|
-| `rares_max_days_between` | `45` | (v2) Max days before guaranteed rare on eligible kills |
-| `rares_max_seconds_between` | `5256000` | (v1) Max seconds before second-chance rare roll |
-
-</details>
-
-<details>
-<summary>📜 Dynamic Quests</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `dynamic_quest_repeat_hours` | `20` | Hours before a player can repeat a dynamic quest |
-| `dynamic_quest_max_xp` | `5,000,000,000` | Maximum base XP from a dynamic quest |
-
-</details>
-
-<details>
-<summary>⏱️ Cooldowns</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `bank_command_limit` | `5` | Seconds between bank deposit/withdrawal commands |
-| `clap_command_limit` | `60` | Seconds between `/clap` uses |
-| `qb_command_limit` | `60` | Seconds between `/qb list` uses |
-
-</details>
-
-<details>
-<summary>⚙️ Performance Throttling</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `monster_tick_throttle_limit` | `75` | Max monsters to tick per landblock per cycle |
-| `action_queue_throttle_limit` | `300` | Max actions per tick |
-| `action_queue_track_threshold_ms` | `10` | Min action duration to track (ms) |
-| `action_queue_warn_threshold_ms` | `100` | Actions exceeding this (ms) trigger warnings/Discord alerts |
-| `action_queue_report_interval_minutes` | `5` | How often to generate aggregated performance reports |
-| `action_queue_discord_max_alerts_per_minute` | `3` | Max Discord alerts/min for ActionQueue. 0 = silent |
-| `login_block_discord_max_alerts_per_minute` | `3` | Max Discord alerts/min for login blocking |
-
-</details>
-
-<details>
-<summary>🗄️ DB Diagnostics</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `db_slow_discord_max_alerts_per_minute` | `5` | Max Discord alerts/min for slow saves |
-| `db_slow_threshold_ms` | `1000` | Save duration (ms) that triggers a warning |
-| `db_queue_alert_threshold` | `100` | Discord alert when DB queue exceeds this. 0 = silent |
-| `db_queue_discord_max_alerts_per_minute` | `2` | Max Discord alerts/min for high DB queue |
-
-</details>
-
-<details>
-<summary>🔔 Discord Integration</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `discord_audit_level` | `1` | 0=None 1=Info (Bans/Kicks) 2=Verbose |
-| `discord_broadcast_level` | `1` | 0=None 1=Info (@broadcast) 2=Verbose |
-| `discord_performance_level` | `1` | 0=None 1=Info (Overload/Queue) 2=Verbose |
-
-</details>
-
-<details>
-<summary>🏠 Housing</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `mansion_min_rank` | `-1` | Override allegiance rank required for mansions (-1 = default) |
-
-</details>
-
----
-
-## Double / Float Properties (`/modifydouble`)
-
-<details>
-<summary>📈 XP &amp; Luminance</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `xp_modifier` | `1.0` | Multiplier for all XP received |
-| `quest_xp_modifier` | `1.0` | Additional quest XP multiplier (stacks with `xp_modifier`) |
-| `luminance_modifier` | `1.0` | Multiplier for all luminance received |
-| `quest_lum_modifier` | `1.0` | Additional quest luminance multiplier |
-| `lum_passup_mult` | `0.5` | Luminance passed up the allegiance chain |
-| `xp_batch_window_seconds` | `5.0` | Collect XP for this many seconds before sending as a batch |
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `rare_drop_rate_percent` | double | `0.04` | % chance for a rare drop (default = 1 in 2,500; max = 100) |
+| `rares_real_time` | bool | `true` | Enable second-chance rare roll based on time since last rare |
+| `rares_max_seconds_between` | long | `5256000` | Max seconds before a second-chance roll is allowed *(rares_real_time)* |
+| `rares_real_time_v2` | bool | `false` | Rare chances scale up the longer a player goes without one |
+| `rares_max_days_between` | long | `45` | Max days before a guaranteed rare *(rares_real_time_v2)* |
 
 </details>
 
 <details>
 <summary>🎁 Loot &amp; Drop Rates</summary>
 
-| Property | Default | Description |
-|----------|---------|-------------|
-| `cantrip_drop_rate` | `1.0` | Overall cantrip drop rate multiplier |
-| `minor_cantrip_drop_rate` | `1.0` | Minor cantrip relative rate |
-| `major_cantrip_drop_rate` | `1.0` | Major cantrip relative rate |
-| `epic_cantrip_drop_rate` | `1.0` | Epic cantrip relative rate |
-| `legendary_cantrip_drop_rate` | `1.0` | Legendary cantrip relative rate |
-| `aetheria_drop_rate` | `1.0` | Aetheria drop multiplier |
-| `equipmentsetid_drop_rate` | `1.0` | EquipmentSetID (armor set) drop multiplier |
-| `trophy_drop_rate` | `1.0` | Trophy drop multiplier |
-| `rare_drop_rate_percent` | `0.04` | % chance for a rare. Default = 1 in 2,500. Max = 100 |
-| `creature_variant_chance` | `0.0001` | Chance a shiny/variant creature spawns |
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `loot_quality_mod` | bool | `true` | If FALSE, Death Treasure quality modifier doesn't affect loot generation |
+| `legacy_loot_system` | bool | `false` | Use the previous loot generation system |
+| `cantrip_drop_rate` | double | `1.0` | Overall cantrip drop rate multiplier |
+| `minor_cantrip_drop_rate` | double | `1.0` | Minor cantrip relative drop rate |
+| `major_cantrip_drop_rate` | double | `1.0` | Major cantrip relative drop rate |
+| `epic_cantrip_drop_rate` | double | `1.0` | Epic cantrip relative drop rate |
+| `legendary_cantrip_drop_rate` | double | `1.0` | Legendary cantrip relative drop rate |
+| `aetheria_drop_rate` | double | `1.0` | Aetheria drop rate multiplier |
+| `equipmentsetid_enabled` | bool | `true` | Allow EquipmentSetIDs on loot armor |
+| `equipmentsetid_name_decoration` | bool | `false` | Append the EquipmentSet name to loot armor names |
+| `equipmentsetid_drop_rate` | double | `1.0` | EquipmentSetID drop rate multiplier |
+| `trophy_drop_rate` | double | `1.0` | Trophy drop rate multiplier |
+| `creature_variant_chance` | double | `0.0001` | Chance a shiny/variant creature spawns |
 
 </details>
 
 <details>
-<summary>🔮 Siphon Lens Drops</summary>
+<summary>🔮 Siphon Lens</summary>
 
-| Property | Default | Description |
-|----------|---------|-------------|
-| `siphon_lens_flawed_rate` | `0.002` | Flawed Siphon Lens drop rate (~1 in 1,000) |
-| `siphon_lens_pristine_rate` | `0.0008` | Pristine Siphon Lens drop rate (~1 in 2,500) |
-| `siphon_lens_perfect_rate` | `0.000333` | Perfect Siphon Lens drop rate (~1 in 6,000) |
-
-</details>
-
-<details>
-<summary>💰 Economy</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `coin_clap_mult` | `1.0` | Coins deposited via `/clap` multiplier |
-| `coin_reward_mult` | `1.0` | Coins from the Give emote multiplier |
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `siphon_lens_enabled` | bool | `false` | Enable Siphon Lens drops from all creature deaths |
+| `siphon_lens_flawed_rate` | double | `0.002` | Flawed Siphon Lens drop rate (~1 in 1,000 kills) |
+| `siphon_lens_pristine_rate` | double | `0.0008` | Pristine Siphon Lens drop rate (~1 in 2,500 kills) |
+| `siphon_lens_perfect_rate` | double | `0.000333` | Perfect Siphon Lens drop rate (~1 in 6,000 kills) |
 
 </details>
 
 <details>
 <summary>💀 Vitae &amp; Death</summary>
 
-| Property | Default | Description |
-|----------|---------|-------------|
-| `vitae_penalty` | `0.05` | Vitae penalty per death (5%) |
-| `vitae_penalty_max` | `0.40` | Maximum vitae penalty (40%) |
-| `hardcore_xp_multiplier` | `0.05` | XP multiplier for VPHardcore mode |
-| `vitae_per_level` | `5` | Vitae lost per level per death (VPHardcore only) |
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `vitae_penalty` | double | `0.05` | Vitae penalty applied per death (5%) |
+| `vitae_penalty_max` | double | `0.40` | Maximum vitae penalty a player can accumulate (40%) |
+| `corpse_destroy_pyreals` | bool | `true` | If FALSE, pyreals are NOT destroyed on player death |
+| `corpse_spam_limit` | long | `15` | Max corpses a player can leave on one landblock |
+| `empty_corpse_decay_seconds` | long | `3` | Seconds for an empty/looted corpse to decay |
+| `corpse_decay_tick_logging` | bool | `false` | Log player corpse decay ticks |
+| `permit_corpse_all` | bool | `false` | `/permit` grants access to ALL permitter corpses (retail: only 1 locked corpse) |
+| `suicide_instant_death` | bool | `false` | `/die` kills the player instantly |
+| `vitae_per_level` | long | `5` | Vitae lost per level per death *(VPHardcore mode only)* |
+| `hardcore_xp_multiplier` | double | `0.05` | XP multiplier for VPHardcore mode |
 
 </details>
 
 <details>
-<summary>⚔️ Combat &amp; PvP</summary>
+<summary>🗡️ Enlightenment</summary>
 
-| Property | Default | Description |
-|----------|---------|-------------|
-| `void_pvp_modifier` | `0.5` | Void Magic damage scalar in PvP (retail: 0.5) |
-| `void_dot_duration_aug_effect` | `0.1` | DoT duration scaling factor by aug level |
-| `nether_resist_rating_scalar` | `0.25` | Nether resistance effectiveness (0.25 = 75% less effective) |
-| `ignore_magic_armor_pvp_scalar` | `1.0` | IgnoreMagicArmor (hollow) effectiveness in PvP. 0.0 = no effect |
-| `ignore_magic_resist_pvp_scalar` | `1.0` | IgnoreMagicResist (hollow) effectiveness in PvP |
-| `melee_max_angle` | `0.0` | Max angle before TurnTo required for melee |
-| `spellcast_max_angle` | `20.0` | Max angle to release a spell projectile |
-| `fast_missile_modifier` | `1.2` | Speed multiplier for fast missiles |
-
-</details>
-
-<details>
-<summary>🗡️ Weapon Attribute Multipliers</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `finesse_attribute_multiplier` | `1.5` | Coordination multiplier for finesse weapons |
-| `light_attribute_multiplier` | `1.0` | Strength multiplier for light weapons |
-| `heavy_attribute_multiplier` | `1.0` | Strength multiplier for heavy weapons |
-| `twohanded_attribute_multiplier` | `0.8` | Strength multiplier for two-handed weapons |
-| `missile_attribute_multiplier` | `1.0` | Coordination multiplier for missile weapons |
-| `melee_missile_aug_crit_modifier` | `0.002` | Max crit damage bonus from melee/missile augmentations |
-
-</details>
-
-<details>
-<summary>🛡️ Defense Scaling</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `defense_scaling_melee_agg` | `0.75` | Melee defense aggression factor (0.5–2.0). Higher = lower evasion |
-| `defense_scaling_missile_agg` | `0.75` | Missile defense aggression factor |
-| `defense_scaling_magic_agg` | `1.75` | Magic defense aggression factor (0.5–2.5) |
-
-</details>
-
-<details>
-<summary>🔴 PK Timers</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `pk_respite_timer` | `300` | Seconds of non-PK status after being killed by a PK |
-| `pk_new_character_grace_period` | `300` | Extra non-PK seconds after leaving training academy |
-
-</details>
-
-<details>
-<summary>🌿 Spawns &amp; Encounters</summary>
-
-| Property | Default | Description |
-|----------|---------|-------------|
-| `encounter_delay` | `1800` | Seconds before a regional generator returns to free slots |
-| `encounter_regen_interval` | `600` | Seconds between regional spawn cycles |
-| `mob_awareness_range` | `1.0` | Monster aggro range multiplier |
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `enl_removes_society` | bool | `true` | Enlightenment removes society flags |
+| `enl_50_base_lum_cost` | long | `100,000,000` | Base luminance cost per ENL after level 50 (× target ENL level) |
+| `enl_150_base_lum_cost` | long | `1,000,000,000` | Base luminance cost per ENL after level 150 |
+| `enl_300_base_lum_cost` | long | `2,000,000,000` | Base luminance cost per ENL after level 300 |
 
 </details>
 
 <details>
 <summary>💜 Life Augmentations</summary>
 
-| Property | Default | Description |
-|----------|---------|-------------|
-| `new_life_aug_curve_pct` | `0.0` | Blend between old (0) and new (1) Life Aug protection curve |
-| `life_aug_prot_tuning_constant` | `0.0034597` | Step size per aug (every 200 augs halves remaining bonus) |
-| `life_aug_prot_max_bonus` | `0.32` | Maximum protection bonus from Life Augs (32%) |
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `new_life_aug_curve_pct` | double | `0.0` | Blend between old (0.0) and new (1.0) Life Aug protection curve |
+| `life_aug_prot_tuning_constant` | double | `0.0034597` | Step size per aug — `0.0034597` = every 200 augs halves remaining bonus |
+| `life_aug_prot_max_bonus` | double | `0.32` | Max protection bonus from Life Augs (32% allows capping with T8 spells) |
 
 </details>
 
 <details>
-<summary>🌟 Rares</summary>
+<summary>⚔️ Combat</summary>
 
-| Property | Default | Description |
-|----------|---------|-------------|
-| `rare_drop_rate_percent` | `0.04` | % chance for a rare drop (1 in 2,500 at default) |
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `universal_masteries` | bool | `true` | TRUE = end-of-retail +5 DR for most weapons. FALSE = heritage-based 2-weapon masteries |
+| `melee_max_angle` | double | `0.0` | Max angle before a TurnTo is required for melee attacks |
+| `spellcast_max_angle` | double | `20.0` | Max angle to release a spell projectile |
+| `fast_missile_modifier` | double | `1.2` | Speed multiplier for fast missiles (retail: 1.2) |
+| `spellcast_recoil_queue` | bool | `false` | Allow queuing the next spell during recoil animation |
+| `spell_projectile_ethereal` | bool | `false` | Broadcast spell projectiles as ethereal; manually send stop velocity on collision |
+| `max_nether_dot_damage_rating` | long | `50` | Maximum damage rating from Void DoTs |
+| `void_dot_duration_aug_effect` | double | `0.1` | DoT duration scaling factor by aug level |
+| `void_pvp_modifier` | double | `0.5` | Void Magic damage scalar in PvP (retail: 0.5) |
+| `nether_resist_rating_scalar` | double | `0.25` | Nether resistance rating effectiveness (0.25 = 75% less effective) |
+| `ignore_magic_armor_pvp_scalar` | double | `1.0` | IgnoreMagicArmor (hollow weapons) effectiveness in PvP. 0.0 = no effect |
+| `ignore_magic_resist_pvp_scalar` | double | `1.0` | IgnoreMagicResist (hollow weapons) effectiveness in PvP |
+| `melee_missile_aug_crit_modifier` | double | `0.002` | Max crit damage bonus from melee/missile augmentations |
+| `finesse_attribute_multiplier` | double | `1.5` | Coordination multiplier for finesse weapon damage |
+| `light_attribute_multiplier` | double | `1.0` | Strength multiplier for light weapon damage |
+| `heavy_attribute_multiplier` | double | `1.0` | Strength multiplier for heavy weapon damage |
+| `twohanded_attribute_multiplier` | double | `0.8` | Strength multiplier for two-handed weapon damage |
+| `missile_attribute_multiplier` | double | `1.0` | Coordination multiplier for missile weapon damage |
+| `require_spell_comps` | bool | `true` | If FALSE, spell components not required in inventory |
+| `safe_spell_comps` | bool | `false` | If TRUE, spell components are never consumed |
+
+</details>
+
+<details>
+<summary>🛡️ Defense Scaling</summary>
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `defense_scaling_melee_enabled` | bool | `false` | Enable dynamic scaling for melee defense at high skill levels |
+| `defense_scaling_melee_agg` | double | `0.75` | Melee aggression factor (range 0.5–2.0). Higher = lower evasion |
+| `defense_scaling_missile_enabled` | bool | `false` | Enable dynamic scaling for missile defense |
+| `defense_scaling_missile_agg` | double | `0.75` | Missile aggression factor (range 0.5–2.0) |
+| `defense_scaling_magic_enabled` | bool | `false` | Enable dynamic scaling for magic defense |
+| `defense_scaling_magic_agg` | double | `1.75` | Magic aggression factor (range 0.5–2.5) |
+
+</details>
+
+<details>
+<summary>🔴 PK / Darktide</summary>
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `pk_server` | bool | `false` | TRUE = Darktide (full PK) server |
+| `pk_server_safe_training_academy` | bool | `false` | Disable PK fighting in training academy |
+| `pk_timer` | long | `20` | Seconds after a PK battle where teleport etc. is blocked |
+| `pk_respite_timer` | double | `300` | Seconds of non-PK status after dying to a player killer |
+| `pk_new_character_grace_period` | double | `300` | Extra non-PK seconds after leaving training academy (on top of `pk_respite_timer`) |
+
+</details>
+
+<details>
+<summary>🩷 PKLite</summary>
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `pkl_server` | bool | `false` | TRUE = PKLite (pink) server |
+| `allow_pkl_bump` | bool | `true` | `/pkl` checks for entry collisions and bumps the player (enables portal door skipping) |
+
+</details>
+
+<details>
+<summary>🤝 Fellowship</summary>
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `fellow_busy_no_recruit` | bool | `true` | If FALSE, players can be recruited while busy |
+| `fellow_kt_killer` | bool | `true` | If FALSE, kill tasks share with fellowship even if killer lacks the quest |
+| `fellow_kt_landblock` | bool | `false` | If TRUE, kill tasks share across the entire landblock |
+| `fellow_quest_bonus` | bool | `false` | Apply EvenShare formula to fellowship quest XP (max 300% bonus) |
+| `fellowship_additive` | bool | `false` | Change how fellowship XP sharing is calculated |
+| `fellowship_even_share_level` | long | `50` | Level at which fellowship XP sharing is no longer restricted |
+| `fellowship_xp_debug_logging` | bool | `false` | Log fellowship XP distance check stats every 10 seconds |
+
+</details>
+
+<details>
+<summary>🏠 Housing</summary>
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `house_per_char` | bool | `false` | If TRUE, 1 house per character instead of per account |
+| `house_purchase_requirements` | bool | `true` | If FALSE, purchase requirements are not checked |
+| `house_15day_account` | bool | `true` | If FALSE, accounts < 15 days old can buy houses |
+| `house_30day_cooldown` | bool | `true` | If FALSE, no 30-day wait between house purchases |
+| `house_rent_enabled` | bool | `true` | If FALSE, rent is not required |
+| `house_hook_limit` | bool | `true` | If FALSE, hook limits are ignored |
+| `house_hookgroup_limit` | bool | `true` | If FALSE, hook group limits are ignored |
+| `mansion_min_rank` | long | `-1` | Override allegiance rank required for mansions (-1 = use default) |
+
+</details>
+
+<details>
+<summary>📜 Dynamic Quests</summary>
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `dynamic_quest_repeat_hours` | long | `20` | Hours before a player can repeat a dynamic quest |
+| `dynamic_quest_max_xp` | long | `5,000,000,000` | Maximum base XP rewarded from a dynamic quest |
 
 </details>
 
 <details>
 <summary>🎭 Cloaks</summary>
 
-| Property | Default | Description |
-|----------|---------|-------------|
-| `cloak_cooldown_seconds` | `5.0` | Seconds between possible cloak procs |
-| `cloak_min_proc_base` | `0.0` | Minimum cloak proc chance |
-| `cloak_max_proc_base` | `0.25` | Maximum cloak proc chance |
-| `cloak_max_proc_damage_percentage` | `0.30` | Damage % at which proc chance plateaus |
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `use_cloak_proc_custom_scale` | bool | `false` | Use server custom values for cloak proc chance (requires the values below) |
+| `cloak_cooldown_seconds` | double | `5.0` | Seconds between possible cloak procs |
+| `cloak_min_proc_base` | double | `0.0` | Minimum cloak proc chance |
+| `cloak_max_proc_base` | double | `0.25` | Maximum cloak proc chance |
+| `cloak_max_proc_damage_percentage` | double | `0.30` | Damage % at which proc chance plateaus |
 
 </details>
 
 <details>
-<summary>🏪 Misc</summary>
+<summary>🌿 Encounter Spawns</summary>
 
-| Property | Default | Description |
-|----------|---------|-------------|
-| `advocate_fane_auto_bestow_level` | `1` | Level of auto-bestow when `advocate_fane_auto_bestow` is true |
-| `chess_ai_start_time` | `-1.0` | Seconds before chess AI starts. -1 = disabled |
-| `unlocker_window` | `10.0` | Seconds the unlocker has exclusive first-open access to a chest |
-| `vendor_unique_rot_time` | `300` | Seconds before items sold to vendors disappear |
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `override_encounter_spawn_rates` | bool | `false` | Override regional spawn rates with the values below |
+| `encounter_delay` | double | `1800` | Seconds before a regional generator returns to free slots |
+| `encounter_regen_interval` | double | `600` | Seconds between regional generator spawn cycles |
+| `mob_awareness_range` | double | `1.0` | Monster aggro/alert range multiplier |
 
 </details>
 
----
+<details>
+<summary>🌀 Aetheria</summary>
 
-## String Properties (`/modifystring`)
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `aetheria_heal_color` | bool | `false` | Change Aetheria HoT messages from red (retail) to green |
+| `aetheria_drop_rate` | double | `1.0` | Aetheria drop rate multiplier |
+
+</details>
 
 <details>
-<summary>📝 All String Properties</summary>
+<summary>🎯 Summoning & Kill Tasks</summary>
 
-| Property | Default | Description |
-|----------|---------|-------------|
-| `content_folder` | `Content` | Path to the live-edit content folder |
-| `popup_header` | `Welcome to Asheron's Call!` | Login welcome popup header |
-| `popup_welcome` | *(training hall text)* | Login welcome popup body (training halls) |
-| `popup_welcome_olthoi` | *(olthoi text)* | First-login popup for Olthoi characters |
-| `popup_motd` | *(empty)* | Popup message of the day |
-| `server_motd` | *(empty)* | Server message of the day |
-| `dat_older_warning_msg` | *(DAT warning)* | Shown when client DATs are older than expected |
-| `dat_newer_warning_msg` | *(DAT warning)* | Shown when client DATs are newer than expected |
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `allow_summoning_killtask_multicredit` | bool | `true` | Summoners can get multiple killtask credits from one monster |
+| `summoning_killtask_multicredit_cap` | long | `2` | Max killtask credits from 1 kill (when above is enabled) |
+
+</details>
+
+<details>
+<summary>🎰 Blackjack / Economy</summary>
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `coin_clap_mult` | double | `1.0` | Multiplier for coins deposited via `/clap` |
+| `coin_reward_mult` | double | `1.0` | Multiplier for coins earned via the Give emote |
+
+</details>
+
+<details>
+<summary>🏪 Vendors</summary>
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `vendor_shop_uses_generator` | bool | `false` | Vendors use generator system for artificial scarcity |
+| `vendor_unique_rot_time` | double | `300` | Seconds before items sold to vendors disappear |
+
+</details>
+
+<details>
+<summary>💬 Chat &amp; Global Channels</summary>
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `use_turbine_chat` | bool | `true` | Enable all global chat channels |
+| `chat_disable_general` | bool | `false` | Disable General channel |
+| `chat_disable_lfg` | bool | `false` | Disable LFG channel |
+| `chat_disable_olthoi` | bool | `false` | Disable Olthoi channel |
+| `chat_disable_roleplay` | bool | `false` | Disable Roleplay channel |
+| `chat_disable_trade` | bool | `false` | Disable Trade channel |
+| `chat_echo_only` | bool | `false` | Global chat returns to sender only |
+| `chat_echo_reject` | bool | `false` | Return global chat to sender on reject |
+| `chat_inform_reject` | bool | `true` | Inform sender of rejection reason |
+| `chat_requires_account_15days` | bool | `false` | Require account ≥ 15 days old for global chat |
+| `chat_requires_account_time_seconds` | long | `0` | Further minimum account age (seconds) for global chat |
+| `chat_requires_player_age` | long | `0` | Minimum play time (seconds) for global chat |
+| `chat_requires_player_level` | long | `0` | Minimum level for global chat |
+| `chat_log_abuse` | bool | `false` | Log abuse chat |
+| `chat_log_admin` | bool | `false` | Log admin chat |
+| `chat_log_advocate` | bool | `false` | Log advocate chat |
+| `chat_log_allegiance` | bool | `false` | Log allegiance chat |
+| `chat_log_audit` | bool | `true` | Log audit chat |
+| `chat_log_debug` | bool | `false` | Log debug chat |
+| `chat_log_fellow` | bool | `false` | Log fellowship chat |
+| `chat_log_general` | bool | `false` | Log general chat |
+| `chat_log_global` | bool | `false` | Log global broadcasts |
+| `chat_log_help` | bool | `false` | Log help chat |
+| `chat_log_lfg` | bool | `false` | Log LFG chat |
+| `chat_log_olthoi` | bool | `false` | Log Olthoi chat |
+| `chat_log_qa` | bool | `false` | Log QA chat |
+| `chat_log_roleplay` | bool | `false` | Log roleplay chat |
+| `chat_log_sentinel` | bool | `false` | Log sentinel chat |
+| `chat_log_society` | bool | `false` | Log society chat |
+| `chat_log_trade` | bool | `false` | Log trade chat |
+| `chat_log_townchans` | bool | `false` | Log advocate town channels |
+
+</details>
+
+<details>
+<summary>🔔 Discord Integration</summary>
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `discord_mirror_enabled` | bool | `true` | Mirror in-game chat (General/Trade/LFG/Society) to Discord |
+| `discord_audit_level` | long | `1` | Admin audit logs: 0=None, 1=Info (Bans/Kicks), 2=Verbose |
+| `discord_broadcast_level` | long | `1` | World broadcasts: 0=None, 1=Info (@broadcast/@event), 2=Verbose |
+| `discord_performance_level` | long | `1` | Performance alerts: 0=None, 1=Info (Overload/Queue), 2=Verbose |
+
+</details>
+
+<details>
+<summary>⚙️ Performance &amp; Throttling</summary>
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `monster_tick_throttle_limit` | long | `75` | Max monsters to process per tick per landblock |
+| `action_queue_throttle_limit` | long | `300` | Max actions per tick |
+| `action_queue_tracking_enabled` | bool | `false` | Enable runtime performance tracking for ActionQueue |
+| `action_queue_track_threshold_ms` | long | `10` | Min action duration to track (ms) |
+| `action_queue_warn_threshold_ms` | long | `100` | Actions exceeding this (ms) trigger warnings and Discord alerts |
+| `action_queue_report_interval_minutes` | long | `5` | How often to generate aggregated performance reports (minutes) |
+| `action_queue_discord_max_alerts_per_minute` | long | `3` | Max Discord alerts/min for ActionQueue. 0 = silent |
+| `login_block_discord_max_alerts_per_minute` | long | `3` | Max Discord alerts/min for login blocking. 0 = silent |
+
+</details>
+
+<details>
+<summary>🗄️ DB Diagnostics</summary>
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `db_slow_threshold_ms` | long | `1000` | Save duration (ms) that triggers a warning/Discord alert |
+| `db_slow_discord_max_alerts_per_minute` | long | `5` | Max Discord alerts/min for slow saves. 0 = silent |
+| `db_queue_alert_threshold` | long | `100` | Discord alert when DB queue exceeds this count. 0 = silent |
+| `db_queue_discord_max_alerts_per_minute` | long | `2` | Max Discord alerts/min for high DB queue |
+
+</details>
+
+<details>
+<summary>👤 Account &amp; Login</summary>
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `account_login_boots_in_use` | bool | `true` | If FALSE, oldest connection is NOT booted on new login |
+| `max_chars_per_account` | long | `11` | Max characters per account (client supports up to 20) |
+| `char_delete_time` | long | `3600` | Seconds a deleted character can be restored |
+| `default_subscription_level` | long | `1` | 1 = standard. 4 = grants Asheron's Benediction |
+| `player_save_interval` | long | `300` | Seconds between automatic player saves |
+| `teleport_visibility_fix` | long | `0` | Fix invisible players/mobs: 0=off, 1=players, 2=creatures, 3=all |
+| `player_receive_immediate_save` | bool | `false` | Immediately save player when receiving items from an NPC |
+| `world_closed` | bool | `false` | Start world closed to players |
+
+</details>
+
+<details>
+<summary>⏱️ Rate Limiting (Player Cooldowns)</summary>
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `bank_command_limit` | long | `5` | Seconds between bank deposit/withdrawal commands |
+| `clap_command_limit` | long | `60` | Seconds between `/clap` uses |
+| `qb_command_limit` | long | `60` | Seconds between `/qb list` uses |
+| `myquest_throttle_enabled` | bool | `true` | Enable throttling on `/myquests` |
+
+</details>
+
+<details>
+<summary>⚠️ DAT File Warning</summary>
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `show_dat_warning` | bool | `false` | Alert and boot players whose client tries to download DATs |
+| `dat_older_warning_msg` | string | *(default text)* | Message shown when client DATs are older than expected |
+| `dat_newer_warning_msg` | string | *(default text)* | Message shown when client DATs are newer than expected |
+
+</details>
+
+<details>
+<summary>📝 Server Messages</summary>
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `popup_header` | string | `Welcome to Asheron's Call!` | Login welcome popup header |
+| `popup_welcome` | string | *(training text)* | Welcome popup body (training halls) |
+| `popup_welcome_olthoi` | string | *(olthoi text)* | First-login popup for Olthoi characters |
+| `popup_motd` | string | *(empty)* | Popup message of the day |
+| `server_motd` | string | *(empty)* | Server message of the day |
+
+</details>
+
+<details>
+<summary>🗂️ Miscellaneous</summary>
+
+| Property | Type | Default | Description |
+|----------|------|---------|-------------|
+| `content_folder` | string | `Content` | Path to the live-edit content folder |
+| `chess_enabled` | bool | `true` | Enable/disable chess |
+| `chess_ai_start_time` | double | `-1.0` | Seconds before chess AI starts. -1 = disabled |
+| `advocate_fane_auto_bestow` | bool | `false` | Advocate Fane auto-bestows new advocates |
+| `advocate_fane_auto_bestow_level` | double | `1` | Level to bestow (when auto_bestow is true) |
+| `quest_info_enabled` | bool | `false` | Enable `/myquests` command |
+| `quest_mindelta_rate` | double | `1.0` | Scale all quest min-delta (cooldown) times |
+| `reportbug_enabled` | bool | `false` | Enable `/reportbug` command |
+| `version_info_enabled` | bool | `false` | Enable `/aceversion` command |
+| `olthoi_play_disabled` | bool | `false` | If TRUE, no Olthoi characters allowed |
+| `iou_trades` | bool | `false` | Non-retail: allow IOUs to trade for missing-DB items if later restored |
+| `salvage_handle_overages` | bool | `false` | Lose structure overages when combining salvage bags over 100 (retail behavior) |
+| `npc_hairstyle_fullrange` | bool | `false` | Generated creatures can use all 51 hairstyles (retail used 0–8) |
+| `persist_movement` | bool | `false` | Persist autonomous turns/sidesteps through server actions |
+| `show_mana_conv_bonus_0` | bool | `true` | If FALSE, hide zero mana conversion bonus during appraisal |
+| `show_ammo_buff` | bool | `false` | Show enchantments on equipped ammo during appraisal |
+| `show_aura_buff` | bool | `false` | Show aura enchantments on wielded items during appraisal |
+| `trajectory_alt_solver` | bool | `false` | Use alternate trajectory solver for missiles/spells |
+| `unlocker_window` | double | `10.0` | Seconds the unlocker has exclusive first-open access to a chest |
+| `fix_chest_missing_inventory_window` | bool | `false` | Fix client bug: chest opens but inventory panel doesn't appear under high latency |
+| `gateway_ties_summonable` | bool | `true` | Allow summoning ties from gateways |
+| `use_generator_rotation_offset` | bool | `true` | Apply generator rotation when offsetting spawn positions |
+| `lifestone_broadcast_death` | bool | `true` | Broadcast player deaths to players near the destination lifestone |
+| `taboo_table` | bool | `true` | Restrict player names using the taboo table |
+| `creature_name_check` | bool | `true` | Block player names matching creature names |
+| `pet_stow_replace` | bool | `false` | Stowing a different pet device also unstows the current one |
+| `fastbuff` | bool | `true` | Enable the retail fast-buff trick |
+| `use_wield_requirements` | bool | `true` | If FALSE, wield requirements are bypassed (dev) |
+| `player_config_command` | bool | `false` | Allow players to use `/config` for settings via text commands |
+| `container_opener_name` | bool | `false` | Show real player name instead of "someone else" on occupied containers |
+| `item_dispel` | bool | `false` | Allow players to dispel items (retail: creatures only) |
+| `smite_uses_takedamage` | bool | `false` | Apply `/smite` damage via TakeDamage |
+| `client_movement_formula` | bool | `false` | Use DoMotion/StopMotion movement instead of apply_raw_movement |
 
 </details>
 
