@@ -1,12 +1,13 @@
 # ACECustom Server Commands
 
-All commands are prefixed with `/` in-game (e.g., `/bank`). Commands may also be prefixed with `@` in some clients.
+All commands are prefixed with `/` in-game (e.g., `/bank`). Commands may also be entered without the `/` from the server console.
 
 > **Access Levels** (lowest to highest): Player → Sentinel → Envoy → Advocate → Developer → Admin
 
 ---
 
 ## Table of Contents
+
 - [Player Commands](#player-commands)
   - [Bank System](#bank-system)
   - [Fellowship Tools](#fellowship-tools)
@@ -16,8 +17,19 @@ All commands are prefixed with `/` in-game (e.g., `/bank`). Commands may also be
 - [Sentinel / Envoy Commands](#sentinel--envoy-commands)
 - [Advocate Commands](#advocate-commands)
 - [Developer Commands](#developer-commands)
+  - [Teleportation](#teleportation)
+  - [World Object Management](#world-object-management)
+  - [Player Manipulation](#player-manipulation)
+  - [Debugging & Info](#debugging--info)
+  - [Content Management](#content-management)
+  - [Loot & Economy Testing](#loot--economy-testing)
+  - [Mod Management](#mod-management)
 - [Admin Commands](#admin-commands)
   - [Server Management](#server-management)
+  - [Account & Character Management](#account--character-management)
+  - [Server Properties](#server-properties)
+  - [Allegiance Management](#allegiance-management)
+  - [Database / Fix Commands](#database--fix-commands)
   - [Bank Audit System](#bank-audit-system)
 
 ---
@@ -37,6 +49,7 @@ The bank allows you to store and transfer currencies safely. Use `/bank` or the 
 | `/bank help` or `/b h` | Show all bank command help |
 
 #### Deposit
+
 | Command | Description |
 |---------|-------------|
 | `/bank deposit` or `/b d` | Deposit **all** currencies (pyreals, peas, luminance, keys, coins, notes) |
@@ -51,6 +64,7 @@ The bank allows you to store and transfer currencies safely. Use `/bank` or the 
 | `/bank deposit notes` or `/b d n` | Deposit all trade notes |
 
 #### Withdraw
+
 | Command | Description |
 |---------|-------------|
 | `/bank withdraw pyreals <amount>` or `/b w p <amount>` | Withdraw pyreals as coin stacks |
@@ -80,6 +94,7 @@ The bank allows you to store and transfer currencies safely. Use `/bank` or the 
 **Amount syntax:** Numbers support suffixes — `10k` = 10,000, `1.5m` = 1,500,000, `2b` = 2,000,000,000
 
 #### Transfer (Bank to Another Character)
+
 | Command | Description |
 |---------|-------------|
 | `/bank transfer pyreals <amount> <character>` or `/b t p <amount> <char>` | Transfer pyreals |
@@ -91,6 +106,7 @@ The bank allows you to store and transfer currencies safely. Use `/bank` or the 
 | `/bank transfer notes <denom> <count> <character>` or `/b t n <denom> <count> <char>` | Transfer trade note value |
 
 > **Examples:**
+>
 > - `/b w p 1m` — Withdraw 1M pyreals as coin stacks
 > - `/b w n mmd` — Withdraw one 250k trade note
 > - `/b w n c 5` — Withdraw 5 trade notes of 10k each
@@ -132,7 +148,7 @@ The bank allows you to store and transfer currencies safely. Use `/bank` or the 
 
 | Command | Description |
 |---------|-------------|
-| `/fblackjack <bet>` | Start a fellowship blackjack game (max 100 Billion bet) |
+| `/fblackjack <bet>` | Start a fellowship blackjack game |
 | `/fhit` | Hit in fellowship blackjack |
 | `/fstand` | Stand in fellowship blackjack |
 | `/fdouble` | Double down in fellowship blackjack |
@@ -146,8 +162,7 @@ The bank allows you to store and transfer currencies safely. Use `/bank` or the 
 |---------|-------------|
 | `/aug` | Show your augmentation levels (Luminance augs breakdown) |
 | `/attr <attribute> [amount]` | Raise an attribute. Use the 3-letter abbreviation: `str`, `end`, `coo`, `qui`, `foc`, `sel`, `vit`, `sta`, `man` |
-| `/bonus` | Show XP bonus information. Leave blank for level cost, pass 3-letter attribute for specific cost |
-| `/xp` | Show XP information (alias for `/bonus`) |
+| `/bonus` or `/xp` | Show XP bonus information. Leave blank for level cost, pass 3-letter attribute for specific cost |
 | `/castmeter` | Show the fast casting efficiency meter |
 | `/config list` | List all configurable character settings |
 | `/config <setting> <on/off>` | Toggle a character setting |
@@ -174,8 +189,7 @@ The bank allows you to store and transfer currencies safely. Use `/bank` or the 
 
 | Command | Description |
 |---------|-------------|
-| `/enlighten` | Open the Enlightenment menu |
-| `/enl` | Alias for `/enlighten` |
+| `/enlighten` or `/enl` | Open the Enlightenment menu |
 | `/qb` | Show your current quest bonus |
 | `/qb list` | List your current quests (for quest bonus) |
 | `/top` | Show leaderboards |
@@ -200,11 +214,14 @@ The bank allows you to store and transfer currencies safely. Use `/bank` or the 
 | `/buff [name] [maxLevel]` | Sentinel | Buff yourself or a player with all beneficial spells |
 | `/fellowbuff [name]` | Sentinel | Buff a fellowship with all beneficial spells |
 | `/cloak <on\|off\|player\|creature\|hybrid>` | Sentinel | Set your cloaking state |
-| `/neversaydie <on\|off>` | Sentinel | Toggle immortality |
+| `/neversaydie [on\|off]` | Sentinel | Toggle immortality (defaults to on) |
 | `/portal_bypass` | Sentinel | Toggle the ability to bypass portal restrictions |
 | `/run <on\|off\|toggle\|check>` | Sentinel | Temporarily boost run skill |
+| `/deaf <on\|off>` | Sentinel | Block tells except from the player you are helping |
+| `/deaf <hear\|mute> <player>` | Sentinel | Add or remove a player from your hear list |
 | `/gag <char name>` | Sentinel | Prevent a character from chatting |
 | `/ungag <char name>` | Sentinel | Allow a gagged character to chat again |
+| `/repeat <num> <command>` | Sentinel | Repeat a command N times (e.g. `/repeat 5 /say Hi`) |
 | `/freeze` | Sentinel | Freeze the selected target |
 | `/unfreeze` | Sentinel | Unfreeze the selected target |
 | `/god` | Sentinel | Set attributes/skills to god-level |
@@ -215,8 +232,7 @@ The bank allows you to store and transfer currencies safely. Use `/bank` or the 
 | `/mrt` | Sentinel | Toggle bypass housing boundaries |
 | `/adminvision <on\|off\|toggle\|check>` | Sentinel | See admin-only visible items |
 | `/limbo` | Sentinel | Put yourself in limbo (move without restrictions) |
-| `/delete` | Envoy | Delete the selected object |
-| `/del` | Envoy | Alias for `/delete` |
+| `/delete` or `/del` | Envoy | Delete the selected object |
 | `/heal` | Envoy | Heal yourself or the selected creature |
 | `/smite [all \| Player Name]` | Envoy | Kill the target or all monsters in radar range |
 | `/gamecast <message>` | Envoy | Send a world-wide broadcast |
@@ -258,19 +274,38 @@ The bank allows you to store and transfer currencies safely. Use `/bank` or the 
 
 ### Teleportation
 
+The primary teleport command is `/tele`, which accepts natural language syntax. The older sub-commands (`/teleto`, `/teletome`, etc.) still work but are **deprecated** — they now just forward to `/tele` and display a reminder.
+
 | Command | Description |
 |---------|-------------|
-| `/tele` | Teleport with natural language syntax |
-| `/teleto <player>` | Teleport to another player |
-| `/teletome <Player Name>` | Teleport a player to your location |
-| `/teleallto <Player Name>` | Teleport all players to a specific player (default: you) |
-| `/teleloc <loc string>` | Teleport to a specific location string |
-| `/telexyz <cell> <x> <y> <z> <qx> <qy> <qz> <qw>` | Teleport to manual coordinates |
-| `/teledungeon <Name\|Landblock>` | Teleport to a dungeon by name or landblock |
-| `/teledist <distance>` | Teleport some distance ahead of the last spawned object |
-| `/telereturn <Player Name>` | Return a player to their previous location |
-| `/teletype <uint 0-22>` | Teleport to a saved character position type |
-| `/portal` | Spawn a portal with natural language syntax |
+| `/tele help` | Show all teleport syntax and examples |
+| `/tele <10.5N, 40.2E>` | Teleport to lat/long coordinates |
+| `/tele <player name>` | Teleport to a player |
+| `/tele <poi name>` | Teleport to a Point of Interest |
+| `/tele dungeon <name or hex>` | Teleport to a dungeon by name or landblock ID |
+| `/tele <loc string>` | Teleport to a raw location string |
+| `/tele xyz <cell> <x> <y> <z> <qx> <qy> <qz> <qw>` | Teleport to manual coordinates |
+| `/tele variant <id\|null>` | Set your current cell to a variation |
+| `/tele dist <distance>` | Teleport N units ahead of yourself |
+| `/tele return` | Return to your previous location |
+| `/tele <target> to <destination>` | Teleport another target to a destination (e.g. `/tele Bob to poi Holtburg`) |
+| `/portal <destination>` | Spawn a portal using the same syntax as `/tele` |
+| `/teleallto [Player Name]` | Teleport all players to a player (defaults to yourself) |
+
+**Deprecated Shortcuts** (still work, but use `/tele` instead):
+
+| Command | Equivalent |
+|---------|-----------|
+| `/teleto <player>` | `/tele player <player>` |
+| `/teletome <Player Name>` | `/tele <Player Name> to me` |
+| `/teleloc <loc string>` | `/tele loc <loc string>` |
+| `/teledungeon <Name\|LB>` | `/tele dungeon <Name\|LB>` |
+| `/telexyz <cell> <x>...` | `/tele xyz <cell> <x>...` |
+| `/teletype <id>` | `/tele type <id>` |
+| `/teledist <distance>` | `/tele dist <distance>` |
+| `/telereturn <Player Name>` | `/tele <Player Name> to return` |
+
+---
 
 ### World Object Management
 
@@ -292,6 +327,8 @@ The bank allows you to store and transfer currencies safely. Use `/bank` or the 
 | `/blacklist add <wcid> capture\|shiny\|both [reason]` | Add a WCID to the capture/shiny blacklist |
 | `/blacklist remove\|list` | Manage the blacklist |
 
+---
+
 ### Player Manipulation
 
 | Command | Description |
@@ -303,14 +340,14 @@ The bank allows you to store and transfer currencies safely. Use `/bank` or the 
 | `/modifyattr <attribute> <delta>` | Adjust an attribute for a targeted creature/player |
 | `/modifyvital <Health\|Stamina\|Mana> <delta>` | Adjust max vital for a targeted creature/player |
 | `/modifyskill <skillName> <delta>` | Adjust a skill for a targeted creature/player |
-| `/setattrrank <attribute> <delta>` | Alias for `/modifyattr` |
 | `/setvital <vital> <value>` | Set a vital to a specific value |
 | `/sethealth <value>` | Set your current health |
 | `/harmself` | Set all your vitals to 1 |
 | `/spendallxp` | Spend all unspent XP on attributes, vitals, and skills |
+| `/spendxp <attribute\|skill> <amount>` | Spend XP on a specific attribute or skill |
+| `/trainskill <skill> [credits]` | Train a skill, optionally specifying credit cost |
 | `/delevel <new level>` | De-level the current player (requires enough unassigned XP) |
 | `/remove-vitae` | Remove vitae from the last appraised player |
-| `/buff` | Buff yourself with all beneficial spells |
 | `/dispel` | Remove all enchantments from the player |
 | `/castspell <spell id>` | Cast a spell on the last appraised object |
 | `/addspell <spellid>` | Add a spell to your spellbook |
@@ -328,6 +365,8 @@ The bank allows you to store and transfer currencies safely. Use `/bank` or the 
 | `/pk <npk\|pk\|pkl\|free>` | Set your PK state |
 | `/event <start\|stop\|disable\|enable\|clear\|status> [name]` | Manage server events |
 | `/forcelogoff` / `/forcelogout` | Force log off a specified character or last appraised character |
+
+---
 
 ### Debugging & Info
 
@@ -373,6 +412,22 @@ The bank allows you to store and transfer currencies safely. Use `/bank` or the 
 | `/auditobjectmaint` | Check for physics object leaks |
 | `/give mana <amount>` | Give mana to the last appraised object |
 | `/grantitemxp` | Give item XP to the last appraised item |
+| `/listplayers [accesslevel]` | List all currently connected players |
+| `/listpositions` | List all saved character position types |
+| `/whoami` | Show your GUID info |
+| `/save-now` | Immediately save your character to the database |
+| `/playsound <sound> [volume] [guid]` | Play a sound effect |
+| `/effect <effect> [scale]` | Play a visual effect |
+| `/animation <MotionCommand> [guid]` | Play an animation on yourself or a target |
+| `/echo <text> [ChatMessageType]` | Echo text back to yourself |
+| `/echoflags <type> <int>` | Echo parsed flag values (for testing enum parsing) |
+| `/requirecomps <on\|off>` | Set whether spell components are required |
+| `/slow` | Slow down the last appraised creature |
+| `/sticky` | Toggle sticky targeting |
+| `/we` / `WeaponEquip` | Debug weapon equipping |
+| `/debugsummon` | Show augmentation breakdown for the selected CombatPet |
+
+---
 
 ### Content Management
 
@@ -384,20 +439,22 @@ The bank allows you to store and transfer currencies safely. Use `/bank` or the 
 | `/removeenc` | Remove the last appraised object from the encounters table |
 | `/nudge <dir> <amount>` | Adjust the spawn position of a landblock instance |
 | `/rotate <dir\|degrees>` | Adjust the rotation of a landblock instance |
-| `/rotate-x/y/z <degrees>` | Adjust rotation along a specific axis |
 | `/clearcache` | Clear various database caches (enables live database editing) |
 | `/ccc` | Alias: clear clothing cache |
 | `/ccr` | Alias: clear recipe cache |
 | `/refreshweenie` or `/rw` | Clear the weenie cache for one specific weenie |
 | `/reload-landblock` | Reload the current landblock |
-| `/export-sql <wcid> [type]` or `/ed` / `/edc` | Export content to SQL file |
+| `/export-sql <wcid> [type]` or `/ed` | Export content to SQL file |
 | `/export-json <wcid>` | Export content to JSON file |
 | `/import-sql <wcid>` or `/id` | Import SQL content from Content folder |
 | `/import-json <wcid>` | Import JSON content from Content folder |
-| `/export-discord <wcid>` or `/ed` | Export to SQL and send to Discord |
+| `/export-discord <wcid>` | Export to SQL and send to Discord |
 | `/export-discord-clothing` or `/edc` | Export ClothingBase entry to JSON for Discord |
-| `/import-discord <wcid>` or `/id` | Import SQL content from Discord |
+| `/import-discord <wcid>` | Import SQL content from Discord |
 | `/import-discord-clothing <filename>` or `/idc` | Import JSON clothing from Discord |
+| `/vloc2loc` | Convert a vloc to a loc string |
+
+---
 
 ### Loot & Economy Testing
 
@@ -407,7 +464,21 @@ The bank allows you to store and transfer currencies safely. Use `/bank` or the 
 | `/testlootgencorpse <DID> <count> [type]` | Generate test corpses |
 | `/lootgen <wcid or classname> <tier>` | Generate a piece of loot from the factory |
 | `/reload-loot-tables [profile folder]` | Reload loot table data |
-| `/debugsummon` | Show augmentation breakdown for the selected CombatPet |
+
+---
+
+### Mod Management
+
+| Command | Description |
+|---------|-------------|
+| `/mod list` or `/mod l` | List all loaded mods and their status |
+| `/mod enable <name>` or `/mod e <name>` | Enable a mod |
+| `/mod disable <name>` or `/mod d <name>` | Disable a mod |
+| `/mod toggle <name>` or `/mod t <name>` | Toggle a mod on/off |
+| `/mod restart <name>` or `/mod r <name>` | Restart a mod |
+| `/mod find` or `/mod f` | Re-scan for mods and list them |
+| `/mod method <Type> <MethodName>` or `/mod m` | Print parameter info for a method |
+| `/mod settings <name>` or `/mod s <name>` | Open a mod's settings file in Explorer |
 
 ---
 
@@ -426,6 +497,8 @@ The bank allows you to store and transfer currencies safely. Use `/bank` or the 
 | `/world <open\|close> [boot]` | Open or close the world to players. `boot` forces immediate logoff. |
 | `/version` | Show server version information |
 
+---
+
 ### Account & Character Management
 
 | Command | Description |
@@ -439,24 +512,30 @@ The bank allows you to store and transfer currencies safely. Use `/bank` or the 
 | `/bornagain <deletedCharID> [newCharName] [accountName]` | Restore a deleted character |
 | `/copychar <existing name> <new name> [account]` | Copy an existing character into a character list |
 | `/rename <current> <new>` | Rename a character |
-| `/unstuck <accountname>` | Kick all online players for an account (if IP matches) |
+| `/unstuck <accountname>` | Kick all online players for an account |
 | `/watchmen [accesslevel]` | List accounts at the specified admin access level |
 
-### Server Property Management
+---
+
+### Server Properties
+
+Use these commands to view and modify the live server configuration without a restart.
 
 | Command | Description |
 |---------|-------------|
-| `/modifybool <property> <bool>` | Modify a boolean server property |
-| `/modifylong <property> <long>` | Modify a long integer server property |
-| `/modifydouble <property> <double>` | Modify a double server property |
-| `/modifystring <property> <string>` | Modify a string server property |
-| `/fetchbool / showbool <property>` | Fetch/show a boolean server property |
-| `/fetchlong / showlong <property>` | Fetch/show a long server property |
-| `/fetchdouble / showdouble <property>` | Fetch/show a double server property |
-| `/fetchstring / showstring <property>` | Fetch/show a string server property |
-| `/showprops` | List all configurable property names |
+| `/showprops` | List all property names configurable via the modify commands |
+| `/modifybool <property> <true\|false>` | Set a boolean server property |
+| `/fetchbool <property>` or `/showbool <property>` | Get the current value of a boolean property |
+| `/modifylong <property> <value>` | Set a long integer server property |
+| `/fetchlong <property>` or `/showlong <property>` | Get the current value of a long property |
+| `/modifydouble <property> <value>` | Set a double (float) server property |
+| `/modifystring <property> <value>` | Set a string server property |
 | `/setglobalenviron [name\|id\|list]` | Set or clear the global environment option |
 | `/setlbenviron [name\|id\|list]` | Set or clear the current landblock environment option |
+
+> **Tip:** Use `/showprops` to get a full list of all valid property names, then use the corresponding `fetch` command to view the current value before changing it.
+
+---
 
 ### Allegiance Management
 
@@ -465,6 +544,8 @@ The bank allows you to store and transfer currencies safely. Use `/bank` or the 
 | `/show-allegiances` | Show all allegiance chains on the server |
 | `/iterate-allegiances` | Iterate all allegiances and output to console |
 | `/fix-allegiances` | Fix monarch data for allegiances |
+
+---
 
 ### Database / Fix Commands
 
@@ -494,7 +575,7 @@ The bank allows you to store and transfer currencies safely. Use `/bank` or the 
 
 The bank audit system allows developers to monitor player-to-player transfers for suspicious activity.
 
-**Base Command:** `/bankaudit` or `/ba` (alias)
+**Base Command:** `/bankaudit` (alias: `/ba`)
 
 #### Audit / Reporting
 
@@ -556,4 +637,4 @@ The bank audit system allows developers to monitor player-to-player transfers fo
 
 ---
 
-*This wiki is auto-generated from the ACECustom codebase. For full source code, see [CommandHandlers](https://github.com/rkroska/ACECustom/tree/master/Source/ACE.Server/Command/Handlers).*
+*This wiki is generated from the ACECustom codebase. For full source, see [CommandHandlers](https://github.com/rkroska/ACECustom/tree/master/Source/ACE.Server/Command/Handlers).*
