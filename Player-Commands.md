@@ -108,19 +108,6 @@ Store and transfer currencies safely. Use `/bank` or shorthand `/b`.
 </details>
 
 <details>
-**Fellowship:**
-
-| Command | Description |
-|---------|-------------|
-| `/fblackjack <bet>` | Start a fellowship blackjack game |
-| `/fhit` | Hit |
-| `/fstand` | Stand |
-| `/fdouble` | Double down |
-| `/fsplit` | Split |
-
-</details>
-
-<details>
 <summary>📊 Character Info &amp; Utilities</summary>
 
 | Command | Description |
