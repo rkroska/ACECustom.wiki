@@ -86,6 +86,7 @@ Store and transfer currencies safely. Use `/bank` or shorthand `/b`.
 > - `/b t p 1m "Player Name"` — Transfer 1M pyreals to Player Name
 > - `/b t n mmd 50 PlayerName` — Transfer 50× 250k notes (12.5M total)
 
+</details>
 
 <details>
 <summary>🤝 Fellowship Tools</summary>
