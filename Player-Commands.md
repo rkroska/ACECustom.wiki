@@ -109,18 +109,6 @@ Store and transfer currencies safely. Use `/bank` or shorthand `/b`.
 </details>
 
 <details>
-<summary>🃏 Blackjack</summary>
-
-**Solo:**
-
-| Command | Description |
-|---------|-------------|
-| `/blackjack <bet>` | Start a solo blackjack game |
-| `/hit` | Draw a card |
-| `/stand` | Stand |
-| `/double` | Double down |
-| `/split` | Split your hand |
-
 **Fellowship:**
 
 | Command | Description |
@@ -176,6 +164,5 @@ Store and transfer currencies safely. Use `/bank` or shorthand `/b`.
 | `/top qb` | Top by quest bonus count |
 | `/top enl` | Top by enlightenments |
 | `/clap all` | Convert Aetheria, Chunks, and Trinkets into Enlightened/Weakly Enlightened Coins |
-| `/dynamicabandon` | Abandon your most recent dynamic quest |
 
 </details>
