@@ -1,5 +1,3 @@
-# Player Commands
-
 All commands are prefixed with `/` in-game (e.g. `/bank`).
 
 ---
