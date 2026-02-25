@@ -88,8 +88,6 @@ Store and transfer currencies safely. Use `/bank` or shorthand `/b`.
 
 </details>
 
-</details>
-
 <details>
 <summary>🤝 Fellowship Tools</summary>
 
