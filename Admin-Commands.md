@@ -413,6 +413,7 @@ Modify live server configuration without a restart. See the [Server Properties R
 | `/verify-clothing-wield-level` | Verify t7/t8 clothing wield requirements |
 | `/resyncproperties` | Resync the properties database |
 | `/adminhouse` | House management tools |
+| `/reload-enlightenment-tiers` | Reload enlightenment bands from shard table `config_enlightenment_tier` (see [Enlightenment tiers](./Enlightenment-Tiers)) |
 
 </details>
 
