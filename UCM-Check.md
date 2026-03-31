@@ -93,7 +93,7 @@ Rows 0x4A through 0x57, covering landblocks:
 ### Passing
 
 - Player receives: *"You passed the focus test."*
-- Logged to audit channel: `[UCM Check] Player {Name} passed UCM check at {Location}.`
+- Logged to audit channel: `[UCM Check] Player {Name} passed UCM check at {Location}. Response time: {seconds}s.`
 - No other effects
 
 ### Failing
@@ -104,8 +104,20 @@ A player fails if they:
 
 **Consequences:**
 - Player receives: *"You failed the focus test and have been punished!"*
-- Player is teleported to a configured location (or lifestone if not configured)
-- Logged to audit channel with failure reason: `[UCM Check] Player {Name} failed UCM check ({reason}) at {Location}.`
+- Player is sent to **UCM jail** for a configured duration and is **attackable by other players**
+- Attempting to leave the jail boundary rubberbands the player back to the configured teleport location
+- A broadcast is sent to all players: `"{Name} failed a UCM check and was sent to jail!"`
+- Logged to audit channel with failure reason: `[UCM Check] Player {Name} failed UCM check ({reason}) at {Location}. Response time: {seconds}s.`
+
+#### UCM Jail details
+
+- **Duration**: controlled by `ucm_jail_duration_seconds`
+- **Boundary**: a 2D bounding box centered on `ucm_check_jail_center_location` (if set) with side length `ucm_jail_size` (Z is not enforced)
+- **Teleport location** (on initial jail / rubberband):
+  - `ucm_check_fail_teleport_location` (if parsable), else
+  - `ucm_check_jail_center_location` (if parsable), else
+  - the player's death location (lifestone)
+- **Relog behavior**: jail state is enforced across relogs for the duration (ephemeral server-side tracking)
 
 ---
 
@@ -115,11 +127,14 @@ These properties can be modified via `/modifylong`, `/modifydouble`, or `/modify
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
+| `ucm_jail_duration_seconds` | double | `900` | Seconds a player is jailed after failing a UCM check |
+| `ucm_jail_size` | double | `30` | Jail boundary box side length (2D) before rubberbanding |
 | `ucm_check_timeout_seconds` | long | `60` | Seconds to respond before auto-fail |
 | `ucm_check_combat_eligibility_seconds` | long | `60` | Must have combat action within this many seconds |
 | `ucm_check_cooldown_seconds` | long | `3600` | Minimum seconds between random checks per player |
 | `ucm_check_spawn_chance` | double | `0.0000641782` | Probability per second (~50% per 3 hours) |
-| `ucm_check_fail_teleport_location` | string | `""` | Location string for fail teleport. If blank, uses lifestone. |
+| `ucm_check_fail_teleport_location` | string | `""` | Teleport location used for UCM jail. If blank/invalid, falls back to jail center (then lifestone) |
+| `ucm_check_jail_center_location` | string | `""` | Center location for jail boundary enforcement. If blank/invalid, uses `ucm_check_fail_teleport_location` |
 
 ### Spawn Chance Math
 
@@ -143,7 +158,8 @@ With the default value of `0.0000641782`:
 | File | Purpose |
 |------|---------|
 | `WorldObjects/Player_UCM.cs` | Core `UCMChecker` class with all logic |
-| `WorldObjects/Player_Tick.cs` | Calls `UCMChecker.Tick()` each player tick |
+| `WorldObjects/Player_Tick.cs` | Calls `UCMChecker.Tick()` and `TickJail()` each player tick |
+| `WorldObjects/Player_Jail.cs` | Jail punishment tracking, boundary enforcement, and release |
 | `Command/Handlers/AdminCommands.cs` | `/ucmcheck` command handler |
 | `Entity/LandblockCollections.cs` | Eligible landblock definitions |
 | `Managers/PropertyManager.cs` | Server config properties |
